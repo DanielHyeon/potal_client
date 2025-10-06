@@ -1,0 +1,953 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  /* 현대적인 라이트 모드 색상 시스템 */
+  --background: #fafbfc;
+  --background-secondary: #f8f9fb;
+  --background-tertiary: #ffffff;
+  --foreground: #1a202c;
+  --foreground-secondary: #4a5568;
+  --foreground-muted: #718096;
+  
+  /* 카드 및 표면 */
+  --card: #ffffff;
+  --card-foreground: #1a202c;
+  --card-border: rgba(226, 232, 240, 0.8);
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  
+  /* 팝오버 */
+  --popover: #ffffff;
+  --popover-foreground: #1a202c;
+  
+  /* 브랜드 색상 */
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #dbeafe;
+  --primary-foreground: #ffffff;
+  
+  /* 보조 색상 */
+  --secondary: #f1f5f9;
+  --secondary-hover: #e2e8f0;
+  --secondary-foreground: #334155;
+  
+  /* 음소거된 색상 */
+  --muted: #f8fafc;
+  --muted-hover: #f1f5f9;
+  --muted-foreground: #64748b;
+  
+  /* 강조 색상 */
+  --accent: #f8fafc;
+  --accent-hover: #f1f5f9;
+  --accent-foreground: #1e293b;
+  
+  /* 상태 색상 */
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --success-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --warning-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-light: #fee2e2;
+  --destructive-foreground: #ffffff;
+  --info: #06b6d4;
+  --info-light: #cffafe;
+  --info-foreground: #ffffff;
+  
+  /* 테두리 및 입력 */
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --border-strong: #cbd5e1;
+  --input: #ffffff;
+  --input-background: #ffffff;
+  --input-border: #d1d5db;
+  --input-focus: #3b82f6;
+  --switch-background: #d1d5db;
+  
+  /* 폰트 */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* 포커스 링 */
+  --ring: #3b82f6;
+  --ring-offset: #ffffff;
+  
+  /* 차트 색상 - 더 세련된 팔레트 */
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+  --chart-6: #06b6d4;
+  
+  /* 차트 텍스트 및 축 색상 */
+  --chart-text-color: #1f2937;
+  --chart-axis-color: #374151;
+  --tooltip-bg: #ffffff;
+  --tooltip-text: #1f2937;
+  
+  /* 반경 */
+  --radius: 0.75rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  
+  /* 헤더 높이 - 고정값 */
+  --header-height: 110px;
+  --header-height-sm: 110px;
+  
+  /* 사이드바 */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #374151;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f9fafb;
+  --sidebar-accent-foreground: #374151;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #3b82f6;
+  
+  /* 애니메이션 */
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 300ms;
+  --animation-duration-slow: 500ms;
+  --animation-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Z-인덱스 */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+
+  /* 접근성 변수 (기본값) */
+  --accessibility-font-scale: 1;
+  --accessibility-animation-duration: var(--animation-duration-normal);
+  --accessibility-transition-duration: var(--animation-duration-normal);
+}
+
+.dark {
+  /* 다크 모드 색상 시스템 - 가독성 개선 */
+  --background: #0a0e1a;
+  --background-secondary: #111827;
+  --background-tertiary: #1f2937;
+  --foreground: #ffffff;
+  --foreground-secondary: #f3f4f6;
+  --foreground-muted: #9ca3af;
+  
+  /* 카드 및 표면 */
+  --card: #1f2937;
+  --card-foreground: #ffffff;
+  --card-border: rgba(75, 85, 99, 0.6);
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  
+  /* 팝오버 */
+  --popover: #1f2937;
+  --popover-foreground: #ffffff;
+  
+  /* 브랜드 색상 */
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: #1e40af;
+  --primary-foreground: #ffffff;
+  
+  /* 보조 색상 */
+  --secondary: #374151;
+  --secondary-hover: #4b5563;
+  --secondary-foreground: #ffffff;
+  
+  /* 음소거된 색상 */
+  --muted: #374151;
+  --muted-hover: #4b5563;
+  --muted-foreground: #d1d5db;
+  
+  /* 강조 색상 */
+  --accent: #374151;
+  --accent-hover: #4b5563;
+  --accent-foreground: #ffffff;
+  
+  /* 상태 색상 */
+  --success: #10b981;
+  --success-light: #065f46;
+  --success-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-light: #92400e;
+  --warning-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-light: #991b1b;
+  --destructive-foreground: #ffffff;
+  --info: #06b6d4;
+  --info-light: #155e75;
+  --info-foreground: #ffffff;
+  
+  /* 테두리 및 입력 */
+  --border: #4b5563;
+  --border-light: #374151;
+  --border-strong: #6b7280;
+  --input: #374151;
+  --input-background: #374151;
+  --input-border: #4b5563;
+  --input-focus: #3b82f6;
+  --switch-background: #4b5563;
+  
+  /* 포커스 링 */
+  --ring: #3b82f6;
+  --ring-offset: #1f2937;
+  
+  /* 차트 색상 */
+  --chart-1: #3b82f6;
+  --chart-2: #10b981;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+  --chart-6: #06b6d4;
+  
+  /* 다크 모드 차트 텍스트 및 축 색상 */
+  --chart-text-color: #ffffff;
+  --chart-axis-color: #9ca3af;
+  --tooltip-bg: #1f2937;
+  --tooltip-text: #ffffff;
+  
+  /* 사이드바 */
+  --sidebar: #1f2937;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #374151;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4b5563;
+  --sidebar-ring: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-border: var(--card-border);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-hover: var(--muted-hover);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-success-foreground: var(--success-foreground);
+  
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-warning-foreground: var(--warning-foreground);
+  
+  --color-destructive: var(--destructive);
+  --color-destructive-light: var(--destructive-light);
+  --color-destructive-foreground: var(--destructive-foreground);
+  
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+  --color-info-foreground: var(--info-foreground);
+  
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-border-strong: var(--border-strong);
+  
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-input-border: var(--input-border);
+  --color-input-focus: var(--input-focus);
+  --color-switch-background: var(--switch-background);
+  
+  --color-ring: var(--ring);
+  --color-ring-offset: var(--ring-offset);
+  
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  
+  --color-chart-text: var(--chart-text-color);
+  --color-chart-axis: var(--chart-axis-color);
+  --color-tooltip-bg: var(--tooltip-bg);
+  --color-tooltip-text: var(--tooltip-text);
+  
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  
+  --header-height: var(--header-height);
+  --header-height-sm: var(--header-height-sm);
+  
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* 반응형 브레이크포인트 */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color var(--accessibility-transition-duration) var(--animation-ease),
+                color var(--accessibility-transition-duration) var(--animation-ease);
+    
+    /* CSS 변수 기반 폰트 크기 적용 */
+    font-size: calc(var(--font-size) * var(--accessibility-font-scale));
+  }
+
+  /* 스크롤바 스타일링 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--foreground-muted);
+  }
+
+  /* 다크 모드 스크롤바 개선 */
+  .dark ::-webkit-scrollbar-track {
+    background: var(--background-secondary);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--border);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+
+  /* 선택 텍스트 스타일 */
+  ::selection {
+    background: var(--primary-light);
+    color: var(--primary-foreground);
+  }
+
+  /* 다크 모드 텍스트 개선 */
+  .dark ::selection {
+    background: var(--primary);
+    color: var(--background);
+  }
+
+  /* 포커스 스타일 개선 */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: 2rem;
+      font-weight: var(--font-weight-bold);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--foreground);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--foreground);
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.4;
+      color: var(--foreground);
+    }
+
+    h4 {
+      font-size: 1.125rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+    }
+
+    h5 {
+      font-size: 1rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    h6 {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground-secondary);
+    }
+
+    p {
+      font-size: 1rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      color: var(--foreground-secondary);
+    }
+
+    small {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--foreground-muted);
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    button {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input, textarea, select {
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+      font-size: 0.875em;
+      background: var(--muted);
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* 유틸리티 클래스 */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass {
+    background: rgba(31, 41, 55, 0.9);
+    border: 1px solid rgba(75, 85, 99, 0.4);
+  }
+
+  /* 다크 모드 텍스트 대비 개선 */
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #ffffff !important;
+  }
+
+  .dark p {
+    color: #e5e7eb !important;
+  }
+
+  .dark .text-foreground-secondary {
+    color: #d1d5db !important;
+  }
+
+  .dark .text-foreground-muted {
+    color: #9ca3af !important;
+  }
+
+  /* 다크 모드 카드 텍스트 개선 */
+  .dark .bg-card {
+    background-color: var(--card) !important;
+    color: #ffffff !important;
+  }
+
+  .dark .bg-muted {
+    background-color: var(--muted) !important;
+  }
+
+  /* 다크 모드 버튼 텍스트 개선 */
+  .dark button {
+    color: inherit;
+  }
+
+  .dark .text-muted-foreground {
+    color: #9ca3af !important;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-hover) 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--card-shadow);
+  }
+
+  .shadow-soft-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn var(--accessibility-animation-duration) var(--animation-ease);
+  }
+
+  .animate-slide-up {
+    animation: slideUp var(--accessibility-animation-duration) var(--animation-ease);
+  }
+
+  .animate-scale-in {
+    animation: scaleIn var(--accessibility-animation-duration) var(--animation-ease);
+  }
+
+  /* 성능 최적화를 위한 will-change 적용 */
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-scale-in {
+    will-change: opacity, transform;
+  }
+
+  /* 애니메이션 완료 후 will-change 제거 */
+  .animate-fade-in:not(:hover):not(:focus),
+  .animate-slide-up:not(:hover):not(:focus),
+  .animate-scale-in:not(:hover):not(:focus) {
+    will-change: auto;
+  }
+
+
+
+  /* 반응형 그리드 */
+  .grid-responsive {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .grid-responsive {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-responsive {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .grid-responsive {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* 컨테이너 */
+  .container-responsive {
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-responsive {
+      max-width: 640px;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .container-responsive {
+      max-width: 768px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-responsive {
+      max-width: 1024px;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-responsive {
+      max-width: 1280px;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .container-responsive {
+      max-width: 1536px;
+    }
+  }
+}
+
+/* 애니메이션 키프레임 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 접근성 스타일 - 최적화된 버전 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.focus\\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* CSS 변수 기반 접근성 스타일 */
+[data-accessibility-provider] {
+  /* 폰트 크기 스케일링 */
+  font-size: calc(var(--font-size) * var(--accessibility-font-scale));
+  
+  /* 애니메이션 및 전환 시간 */
+  --animation-duration-fast: var(--accessibility-animation-duration);
+  --animation-duration-normal: var(--accessibility-animation-duration);
+  --animation-duration-slow: var(--accessibility-animation-duration);
+  
+  /* 전환 시간 오버라이드 */
+  transition-duration: var(--accessibility-transition-duration);
+}
+
+/* 고대비 모드 */
+[data-high-contrast="true"] {
+  --background: var(--accessibility-bg, var(--background));
+  --foreground: var(--accessibility-fg, var(--foreground));
+  --border: var(--accessibility-border, var(--border));
+  --muted: var(--accessibility-muted, var(--muted));
+  
+  filter: contrast(150%);
+}
+
+[data-high-contrast="true"] * {
+  border-color: var(--accessibility-border, var(--border)) !important;
+}
+
+/* 큰 텍스트 모드 */
+[data-large-text="true"] {
+  line-height: 1.6;
+}
+
+[data-large-text="true"] h1,
+[data-large-text="true"] h2,
+[data-large-text="true"] h3,
+[data-large-text="true"] h4,
+[data-large-text="true"] h5,
+[data-large-text="true"] h6 {
+  line-height: 1.4;
+}
+
+[data-large-text="true"] p,
+[data-large-text="true"] span,
+[data-large-text="true"] div {
+  line-height: 1.6;
+}
+
+/* 모션 감소 모드 */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: var(--accessibility-animation-duration) !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: var(--accessibility-transition-duration) !important;
+  scroll-behavior: auto !important;
+}
+
+[data-reduced-motion="true"] .animate-fade-in,
+[data-reduced-motion="true"] .animate-slide-up,
+[data-reduced-motion="true"] .animate-scale-in {
+  animation: none !important;
+}
+
+/* 포커스 표시 개선 */
+[data-focus-visible="true"] *:focus {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--ring) !important;
+}
+
+[data-focus-visible="true"] button:focus,
+[data-focus-visible="true"] a:focus,
+[data-focus-visible="true"] input:focus,
+[data-focus-visible="true"] select:focus,
+[data-focus-visible="true"] textarea:focus {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* 키보드 탐색 개선 */
+.accessibility-keyboard-focus {
+  position: relative;
+}
+
+.accessibility-keyboard-focus::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid var(--ring);
+  border-radius: calc(var(--radius) + 2px);
+  opacity: 0;
+  transition: opacity var(--accessibility-transition-duration);
+}
+
+.accessibility-keyboard-focus:focus::after {
+  opacity: 1;
+}
+
+/* 고대비 모드에서 그림자 제거 */
+[data-high-contrast="true"] * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* 접근성 모드에서 애니메이션 최적화 */
+[data-accessibility-provider] .animate-fade-in {
+  animation-duration: var(--accessibility-animation-duration);
+}
+
+[data-accessibility-provider] .animate-slide-up {
+  animation-duration: var(--accessibility-animation-duration);
+}
+
+[data-accessibility-provider] .animate-scale-in {
+  animation-duration: var(--accessibility-animation-duration);
+}
+
+/* 사이드바 축소 버튼 스타일 */
+.sidebar-collapse-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-collapse-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--sidebar-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+  z-index: 0;
+}
+
+.sidebar-collapse-button:hover::before {
+  width: 120%;
+  height: 120%;
+}
+
+.sidebar-collapse-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 축소 상태에서 부드러운 전환 */
+.sidebar-header-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: var(--header-height);
+}
+
+@media (min-width: 640px) {
+  .sidebar-header-transition {
+    min-height: var(--header-height-sm);
+  }
+}
+
+/* 호버 효과 강화 */
+.sidebar-collapse-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 다크 모드에서 사이드바 버튼 */
+.dark .sidebar-collapse-button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 활성화 효과 */
+.sidebar-collapse-button:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+/* 포커스 스타일 */
+.sidebar-collapse-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* 역할 전환 최적화 */
+.role-transition-container {
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.role-transition-container.transitioning {
+  opacity: 0.6;
+  transform: translateY(2px);
+  pointer-events: none;
+}
+
+/* 스켈레톤 애니메이션 */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 모바일 최적화 */
+@media (max-width: 767px) {
+  .mobile-hidden {
+    display: none;
+  }
+
+  .mobile-full {
+    width: 100%;
+  }
+
+  .mobile-p-4 {
+    padding: 1rem;
+  }
+
+  .mobile-text-sm {
+    font-size: 0.875rem;
+  }
+}
+
+/* 헤더 높이 일관성 - 모든 화면에서 110px 고정 */
+:root {
+  --header-height: 110px;
+  --header-height-sm: 110px;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "AI 손해보험 자동화 포털",
+  "short_name": "AI 보험 포털",
+  "description": "AI 기반 손해보험 자동화 및 모니터링 시스템",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "lang": "ko"
+}
